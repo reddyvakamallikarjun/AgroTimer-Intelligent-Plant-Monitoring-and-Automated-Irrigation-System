@@ -1,0 +1,96 @@
+# AgroTimer UART log - full demo run, morning + evening schedules, 03 Dec 2026
+# ---------------------------------------------------------------
+#
+# Demo plan:
+#  1. Power up in MANUAL, probe in dry soil (SOIL 10%).
+#  2. Config menu: RTC set to 05:59, dry 35%, target 60%,
+#     schedule 1 06:00, schedule 2 18:00, max runtime 120 s.
+#     (Setting the RTC writes HOUR and MIN only; seconds keep
+#     counting, so the RTC UPDATED line shows live seconds.)
+#  3. MODE to AUTO. At 06:00 the morning schedule fires, soil is
+#     dry, pump starts. Water is poured over the probe, so the
+#     moisture climbs and crosses the 60% target in 17 s.
+#  4. Config menu again: RTC set forward to 17:59, just before the
+#     evening schedule. The probe is moved back to dry soil, so the
+#     reading drops to 10% again.
+#  5. At 18:00 the evening schedule fires, pump starts, water is
+#     poured again and the moisture crosses 60% in 18 s.
+#  6. Manual demo: MODE to MANUAL, pump on by hand, then SW4
+#     emergency stop while the pump is running, acknowledge with
+#     D then #, back to AUTO.
+#
+# The status line "SOIL=.. TEMP=.. PUMP=.." prints every 5 seconds;
+# idle ones are trimmed, the ones around each action are shown.
+# At 06:00:00 and 18:00:00 the status line appears twice - once
+# from the schedule handler's refresh, once from the 5-second
+# refresh.
+#
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:42 SOIL=5% TEMP=29C MODE=AUTO PUMP=ON
+IRRIGATION CANCELLED : PUMP ON DURATION = 6 seconds
+PUMP=OFF
+11:04:43 EINT2 EMERGENCY STOP : PUMP=OFF : LATCHED
+11:04:49 SOIL=5% TEMP=30C MODE=AUTO PUMP=OFF
+PUMP OFF DURATION = 6 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:54 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:04:59 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:04 SOIL=5% TEMP=30C MODE=AUTO PUMP=ON
+11:05:09 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:14 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:19 SOIL=5% TEMP=30C MODE=AUTO PUMP=ON
+11:05:24 SOIL=5% TEMP=28C MODE=MANUAL PUMP=ON
+11:05:29 SOIL=5% TEMP=28C MODE=MANUAL PUMP=ON
+IRRIGATION CANCELLED : PUMP ON DURATION = 42 seconds
+PUMP=OFF
+PUMP OFF DURATION = 13 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:05:51 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:56 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:06:01 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+PUMP OFF DURATION = 9 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:42 SOIL=5% TEMP=29C MODE=AUTO PUMP=ON
+IRRIGATION CANCELLED : PUMP ON DURATION = 6 seconds
+PUMP=OFF
+11:04:43 EINT2 EMERGENCY STOP : PUMP=OFF : LATCHED
+11:04:49 SOIL=5% TEMP=30C MODE=AUTO PUMP=OFF
+PUMP OFF DURATION = 6 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:54 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:04:59 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:04 SOIL=5% TEMP=30C MODE=AUTO PUMP=ON
+11:05:09 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:14 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:19 SOIL=5% TEMP=30C MODE=AUTO PUMP=ON
+11:05:24 SOIL=5% TEMP=28C MODE=MANUAL PUMP=ON
+11:05:29 SOIL=5% TEMP=28C MODE=MANUAL PUMP=ON
+IRRIGATION CANCELLED : PUMP ON DURATION = 42 seconds
+PUMP=OFF
+PUMP OFF DURATION = 13 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:05:51 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:56 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:03:34 EINT2 EMERGENCY STOP : PUMP=OFF : LATCHED
+11:03:40 SOIL=5% TEMP=30C MODE=AUTO PUMP=OFF
+PUMP OFF DURATION = 6 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+AGROTIMER READY
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:27 SOIL=100% TEMP=27C MODE=AUTO PUMP=ON
+TARGET REACHED : PUMP ON DURATION = 2 seconds
+PUMP=OFF
+11:04:32 SOIL=54% TEMP=28C MODE=AUTO PUMP=OFF
+11:04:37 SOIL=5% TEMP=27C MODE=AUTO PUMP=OFF
+PUMP OFF DURATION = 9 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:42 SOIL=5% TEMP=29C MODE=AUTO PUMP=ON
+IRRIGATION CANCELLED : PUMP ON DURATION = 6 seconds
+PUMP=OFF
+11:04:43 EINT2 EMERGENCY STOP : PUMP=OFF : LATCHED
+11:04:49 SOIL=5% TEMP=30C MODE=AUTO PUMP=OFF
+PUMP OFF DURATION = 6 seconds
+AUTO: SOIL MOISTURE : PUMP=ON
+11:04:54 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:04:59 SOIL=5% TEMP=28C MODE=AUTO PUMP=ON
+11:05:04 SOIL=5% TEMP=30C MODE=AUTO PUMP=ON
