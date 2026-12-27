@@ -112,15 +112,11 @@ The AgroTimer system operates according to the following sequence:
 ```text
 AgroTimer/
 │
-├── README.md
-│
-├── Source_Code/
+├── README.md/
 │
 ├── Circuit_Diagrams/
 │
 ├── Project_Photos/
-│
-└── Documentation/
 ```
 
 ## 7. Systematic Block Diagram
@@ -129,8 +125,7 @@ The block diagram illustrates the overall architecture of AgroTimer, showing the
 
 **System Block Diagram:**
 
-<img width="940" height="532" alt="image" src="https://github.com/user-attachments/assets/95a4e141-0096-464c-a1ae-ed2c603d5668" />
-
+<img width="1536" height="1024" alt="WhatsApp Image 2026-12-17 at 10 38 05" src="https://github.com/user-attachments/assets/93b5048e-3a8b-48d3-b8ca-0247624cc7d3" />
 
 ## 8. Proteus Circuit Diagram
 
@@ -195,7 +190,7 @@ UART communication is used to monitor sensor readings, pump operations, system s
 
 ## 14. Author
 
-- **Name:** Mallikarjun
+- **Name:** Mallikarjuna
 - **Qualification:** B.Tech – Electronics and Communication Engineering
 - **Domain:** Embedded Systems
 
